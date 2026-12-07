@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class Main {
@@ -36,20 +35,23 @@ public class Main {
                 System.out.println("How much food do you wanna feed " + nameInput + "?");
                 int amount = foodAmount.nextInt();
                 if (amount > stockpileFood) {
-                    System.out.println("You don't have enough food. /n Returning to start");
+                    System.out.println("You don't have enough food. \n Returning to start");
                     main(args);
                 }
                 else {
-                    food foodAccess = new food();
-                    foodAccess.feed(hunger, amount, stockpileFood);
+                    Food foodAccess = new Food();
+                    hunger = foodAccess.feed(hunger, amount, stockpileFood);
                     System.out.println(nameInput + "'s current hunger is at " + hunger);
                 }
             }
             else if (input == 2) {
-                play playAccess = new play();
-                
+                Play playAccess = new Play();
+                patience = playAccess.playing(patience, health);
+                System.out.println(nameInput + "'s current patience is at " + patience);
             }
-            else if (input == 3) {}
+            else if (input == 3) {
+                Sleep sleepAccess = new Sleep();
+            }
 //            else if (input == 4) {}
 //            else if (input == 5) {}
 //            else if (input == 6) {}
