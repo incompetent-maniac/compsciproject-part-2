@@ -10,13 +10,13 @@ public class Main {
     public static void main(String[] args)
     {
         Scanner inputScanner = new Scanner(System.in);
-
         System.out.println("Name your Tomagotchi: ");
         String nameInput = inputScanner.nextLine();
         if (nameInput.equals(" ")) {
             nameInput = "Verity";
             System.out.println("Due to your indescisiveness, your pet has now been named Verity!"); }
         else {
+            while (true) {
             System.out.println("Do an action with "+ nameInput + ".");
             System.out.println("1. Feed");
             System.out.println("2. Play");
@@ -67,12 +67,13 @@ public class Main {
                 System.out.println("Food Stockpile: " + stockpileFood);
             }
             else if (input == 10) {
-                System.exit(0);
+                break;
             }
             else {
                 System.out.println("We do only do numbers from 1-10)");
                 System.out.println("Because I am lazy, I will direct you back to the menu, please rename your pet.");
                 main(args);
+                }
             }
         }
     }
