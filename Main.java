@@ -9,11 +9,10 @@ public class Main {
     public static int stockpileFood = 5;
     public static void main(String[] args)
     {
-        Scanner name = new Scanner(System.in);
-        Scanner action = new Scanner(System.in);
+        Scanner inputScanner = new Scanner(System.in);
 
         System.out.println("Name your Tomagotchi: ");
-        String nameInput = name.nextLine();
+        String nameInput = inputScanner.nextLine();
         if (nameInput.equals(" ")) {
             nameInput = "Verity";
             System.out.println("Due to your indescisiveness, your pet has now been named Verity!"); }
@@ -27,13 +26,12 @@ public class Main {
 //          System.out.println("6. Go to a shop");
 //          System.out.println("7. Leave "+ nameInput + "alone");
 //          System.out.println("8. Sacrifice " + nameInput);
-//          System.out.println("9. Check stats");
+              System.out.println("9. Check stats");
             System.out.println("10. Exit");
-            int input = action.nextInt();
+            int input = inputScanner.nextInt();
             if (input == 1) {
-                Scanner foodAmount = new Scanner(System.in);
                 System.out.println("How much food do you wanna feed " + nameInput + "?");
-                int amount = foodAmount.nextInt();
+                int amount = inputScanner.nextInt();
                 if (amount > stockpileFood) {
                     System.out.println("You don't have enough food. \n Returning to start");
                     main(args);
@@ -46,18 +44,28 @@ public class Main {
             }
             else if (input == 2) {
                 Play playAccess = new Play();
-                patience = playAccess.playing(patience);
-                System.out.println(nameInput + "'s current patience is at " + patience);
+                energy = playAccess.playing(energy);
+                System.out.println(nameInput + "'s current energy is at " + energy);
             }
             else if (input == 3) {
-
+                Sleep sleepAccess = new Sleep();
+                energy = sleepAccess.sleeping(energy);
+                System.out.println(nameInput + " has rested! Current energy is at " + energy);
             }
 //            else if (input == 4) {}
 //            else if (input == 5) {}
 //            else if (input == 6) {}
 //            else if (input == 7) {}
 //            else if (input == 8) {}
-//            else if (input == 9) {}
+            else if (input == 9) {
+                System.out.println(nameInput + "'s current stats:");
+                System.out.println("Health: " + health);
+                System.out.println("Hunger: " + hunger);
+                System.out.println("Patience: " + patience);
+                System.out.println("Money: " + money);
+                System.out.println("Energy: " + energy);
+                System.out.println("Food Stockpile: " + stockpileFood);
+            }
             else if (input == 10) {
                 System.exit(0);
             }

@@ -1,4 +1,4 @@
-public class Food {
+class Food {
     public int feed(int hunger, int amount) {
         Main.stockpileFood -= amount;
         hunger += (amount * 10);
