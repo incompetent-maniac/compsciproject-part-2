@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class Main {
-    public static int health = 100;
+    static int health = 100;
     public static int hunger = 100;
     public static int patience = 100;
     public static int money = 10;
@@ -40,17 +40,17 @@ public class Main {
                 }
                 else {
                     Food foodAccess = new Food();
-                    hunger = foodAccess.feed(hunger, amount, stockpileFood);
+                    hunger = foodAccess.feed(hunger, amount);
                     System.out.println(nameInput + "'s current hunger is at " + hunger);
                 }
             }
             else if (input == 2) {
                 Play playAccess = new Play();
-                patience = playAccess.playing(patience, health);
+                patience = playAccess.playing(patience);
                 System.out.println(nameInput + "'s current patience is at " + patience);
             }
             else if (input == 3) {
-                Sleep sleepAccess = new Sleep();
+
             }
 //            else if (input == 4) {}
 //            else if (input == 5) {}

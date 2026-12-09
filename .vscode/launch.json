@@ -9,6 +9,13 @@
             "name": "Main",
             "request": "launch",
             "mainClass": "Main",
+            "projectName": "compsciproject-part-2_a7ef5f17"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "Main",
             "projectName": "compsciproject-part-2"
         },
         {
@@ -16,9 +23,8 @@
             "type": "jdk",
             "request": "attach",
             "hostName": "localhost",
-            "port": "8000",
-        }
-        ,
+            "port": "8000"
+        },
         {
             "type": "jdk",
             "request": "launch",
