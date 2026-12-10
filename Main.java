@@ -7,6 +7,9 @@ public class Main {
     public static int money = 10;
     public static int energy = 100;
     public static int stockpileFood = 5;
+    public static boolean flashlight = false;
+    public static boolean keys = false;
+    public static boolean gun = false;
     public static void main(String[] args)
     {
         Scanner inputScanner = new Scanner(System.in);
@@ -55,7 +58,10 @@ public class Main {
                 Robbery robberyAccess = new Robbery();
                 robberyAccess.commitRobbery(nameInput);
             }
-//            else if (input == 5) {}
+            else if (input == 5) {
+                Shop shopAccess = new Shop();
+                shopAccess.visitShop(money);
+            }
 //            else if (input == 6) {}
 //            else if (input == 7) {}
             else if (input == 8) {
@@ -74,6 +80,25 @@ public class Main {
                 System.out.println("We do only do numbers from 1-10)");
                 System.out.println("Because I am lazy, I will direct you back to the menu, please rename your pet.");
                 main(args);
+                }
+                patience--;
+                if (patience <= 0) {
+                    System.out.println(nameInput + " is fed up with you and will now hunt you down.");
+//                  really scary code ascii fnaf here
+                }
+                if (hunger <= 0) {
+                    System.out.println(nameInput + " is fed up with you and will now hunt you down.");
+//                  really scary code ascii fnaf here                
+                if (health <= 0) {
+                    System.out.println(nameInput + " has died due to neglect.");
+                    break;
+                }
+                if (energy <= 0) {
+                    System.out.println(nameInput + " can no longer do any more actions due to exhaustion.");
+                    break;
+                }
+                if (money <= 0) {
+                    System.out.println("You ran out of money! Please get more money if you want to feed " + nameInput + ".");
                 }
             }
         }
