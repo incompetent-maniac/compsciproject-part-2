@@ -21,13 +21,12 @@ public class Main {
             System.out.println("1. Feed");
             System.out.println("2. Play");
             System.out.println("3. Sleep");
-//          System.out.println("4. Ask a question");
-//          System.out.println("5. Commit a crime");
-//          System.out.println("6. Go to a shop");
-//          System.out.println("7. Leave "+ nameInput + "alone");
-//          System.out.println("8. Sacrifice " + nameInput);
-              System.out.println("9. Check stats");
-            System.out.println("10. Exit");
+            System.out.println("4. Commit a crime");
+//          System.out.println("5. Go to a shop");
+//          System.out.println("6. Leave "+ nameInput + "alone");
+//          System.out.println("7. Sacrifice " + nameInput);
+              System.out.println("8. Check stats");
+            System.out.println("9. Exit");
             int input = inputScanner.nextInt();
             if (input == 1) {
                 System.out.println("How much food do you wanna feed " + nameInput + "?");
@@ -52,12 +51,14 @@ public class Main {
                 energy = sleepAccess.sleeping(energy);
                 System.out.println(nameInput + " has rested! Current energy is at " + energy);
             }
-//            else if (input == 4) {}
+            else if (input == 4) {
+                Robbery robberyAccess = new Robbery();
+                robberyAccess.commitRobbery(nameInput);
+            }
 //            else if (input == 5) {}
 //            else if (input == 6) {}
 //            else if (input == 7) {}
-//            else if (input == 8) {}
-            else if (input == 9) {
+            else if (input == 8) {
                 System.out.println(nameInput + "'s current stats:");
                 System.out.println("Health: " + health);
                 System.out.println("Hunger: " + hunger);
@@ -66,7 +67,7 @@ public class Main {
                 System.out.println("Energy: " + energy);
                 System.out.println("Food Stockpile: " + stockpileFood);
             }
-            else if (input == 10) {
+            else if (input == 9) {
                 break;
             }
             else {
@@ -78,4 +79,3 @@ public class Main {
         }
     }
 }
-
