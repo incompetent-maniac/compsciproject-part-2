@@ -10,6 +10,9 @@ public class Main {
     public static boolean flashlight = false;
     public static boolean keys = false;
     public static boolean gun = false;
+    public static boolean candles = false;
+    public static boolean lighter = false;
+    public static boolean chalk = false;
     public static void main(String[] args)
     {
         Scanner inputScanner = new Scanner(System.in);
@@ -18,25 +21,28 @@ public class Main {
         if (nameInput.equals(" ")) {
             nameInput = "Verity";
             System.out.println("Due to your indescisiveness, your pet has now been named Verity!"); }
-        else {
-            while (true) {
+        while (true) {
             System.out.println("Do an action with "+ nameInput + ".");
             System.out.println("1. Feed");
             System.out.println("2. Play");
             System.out.println("3. Sleep");
             System.out.println("4. Commit a crime");
-//          System.out.println("5. Go to a shop");
-//          System.out.println("6. Leave "+ nameInput + "alone");
-//          System.out.println("7. Sacrifice " + nameInput);
-              System.out.println("8. Check stats");
+            System.out.println("5. Go to a shop");
+            System.out.println("6. Leave "+ nameInput + "alone");
+            System.out.println("7. Sacrifice " + nameInput);
+            System.out.println("8. Check stats");
             System.out.println("9. Exit");
             int input = inputScanner.nextInt();
             if (input == 1) {
                 System.out.println("How much food do you wanna feed " + nameInput + "?");
                 int amount = inputScanner.nextInt();
+                if (amount <= 0) {
+                    System.out.println("The food amount must be greater than zero.");
+                    continue;
+                }
                 if (amount > stockpileFood) {
-                    System.out.println("You don't have enough food. \n Returning to start");
-                    main(args);
+                    System.out.println("You don't have enough food.");
+                    continue;
                 }
                 else {
                     Food foodAccess = new Food();
@@ -59,11 +65,23 @@ public class Main {
                 robberyAccess.commitRobbery(nameInput);
             }
             else if (input == 5) {
-                Shop shopAccess = new Shop();
-                shopAccess.visitShop(money);
+                Shop shopAccess = new Shop(money);
+                money = shopAccess.visitShop(inputScanner);
             }
-//            else if (input == 6) {}
-//            else if (input == 7) {}
+            else if (input == 6) {
+                Alone alone = new Alone();
+                patience = alone.abandon();
+                System.out.println(nameInput + "'s current patience is at " + patience + "\n It is not recommended to let " + nameInput + " patience reach zero.");
+            }
+            else if (input == 7) {
+                if (candles == true && lighter == true && chalk == true) {
+                    Sacrifice sacrifice = new Sacrifice();
+                    sacrifice.performSacrifice(nameInput);
+                }
+                else {
+                    System.out.println("You have not obtained the items needed to sacrifice " + nameInput + ".");
+                }
+            }
             else if (input == 8) {
                 System.out.println(nameInput + "'s current stats:");
                 System.out.println("Health: " + health);
@@ -77,9 +95,8 @@ public class Main {
                 break;
             }
             else {
-                System.out.println("We do only do numbers from 1-10)");
-                System.out.println("Because I am lazy, I will direct you back to the menu, please rename your pet.");
-                main(args);
+                System.out.println("Please choose an option from 1 to 9.");
+                continue;
                 }
                 patience--;
                 if (patience <= 0) {
@@ -89,17 +106,17 @@ public class Main {
                 if (hunger <= 0) {
                     System.out.println(nameInput + " is fed up with you and will now hunt you down.");
 //                  really scary code ascii fnaf here                
+                }
                 if (health <= 0) {
                     System.out.println(nameInput + " has died due to neglect.");
                     break;
                 }
                 if (energy <= 0) {
-                    System.out.println(nameInput + " can no longer do any more actions due to exhaustion.");
+                    System.out.println(nameInput + " can no longer do any more actions due to exhaustion and has died.");
                     break;
                 }
                 if (money <= 0) {
                     System.out.println("You ran out of money! Please get more money if you want to feed " + nameInput + ".");
-                }
             }
         }
     }

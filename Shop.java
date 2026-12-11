@@ -1,20 +1,27 @@
 import java.util.Scanner;
 class Shop {
-    public void visitShop(int money) {
+    private int money;
+
+    Shop(int money) {
+        this.money = money;
+    }
+
+    public int visitShop(Scanner inputScanner) {
         boolean shopping = true;
-        Scanner shopPurchase = new Scanner(System.in);
-        Scanner amountFood = new Scanner(System.in);
         while (shopping) {
         System.out.println("Hello! What would you want to buy?");
         System.out.println("1. Buy food (5 bucks each)");
         System.out.println("2. Buy a flashlight (10 dollars)");
         System.out.println("3. Buy copies of your house keys (50 dollars)");
         System.out.println("4. Buy a gun (250 dollars)");
-        System.out.println("5. Exit shop");
-        int choice = shopPurchase.nextInt();
+        System.out.println("5. Buy candles (50 dollars)");
+        System.out.println("6. Buy a lighter (30 dollars)");
+        System.out.println("7. Buy chalk (5 dollars)");
+        System.out.println("8. Exit shop");
+        int choice = inputScanner.nextInt();
         if (choice == 1) {
             System.out.println("How many units of food do you want to buy?");
-            int amount = amountFood.nextInt();
+            int amount = inputScanner.nextInt();
             int cost = amount * 5;
             if (money >= cost) {
                 Main.stockpileFood += amount;
@@ -48,12 +55,39 @@ class Shop {
             }
         }
         if (choice == 5) {
-            shopping = false;
-            return;
+            if (money >= 50) {
+                Main.candles = true;
+                money -= 50;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
         }
-        else if (choice > 5) {
+        else if (choice == 6) {
+            if (money >= 30) {
+                Main.lighter = true;
+                money -= 30;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        else if (choice == 7) {
+            if (money >= 5) {
+                Main.chalk = true;
+                money -= 5 ;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        else if (choice == 8) {
+            shopping = false;
+        }
+        else if (choice > 8) {
+            System.out.println("Invalid choice. Please select a valid option.");
+        }
+        else if (choice < 1) {
             System.out.println("Invalid choice. Please select a valid option.");
         }
         }
+        return this.money;
     }
 }
