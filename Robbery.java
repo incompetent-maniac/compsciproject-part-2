@@ -1,5 +1,6 @@
 class Robbery {
     public void commitRobbery(String nameInput) {
+        Main.energy -= 10;
         int risk = (int)(Math.random() * (20 - 1 + 1) + 1);
         if (risk == 1) {
             Main.money -= 25;

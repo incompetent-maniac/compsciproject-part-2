@@ -28,7 +28,7 @@ public class Main {
             System.out.println("3. Sleep");
             System.out.println("4. Commit a crime");
             System.out.println("5. Go to a shop");
-            System.out.println("6. Leave "+ nameInput + "alone");
+            System.out.println("6. Leave "+ nameInput + " alone");
             System.out.println("7. Sacrifice " + nameInput);
             System.out.println("8. Check stats");
             System.out.println("9. Exit");
@@ -99,6 +99,7 @@ public class Main {
                 continue;
                 }
                 patience--;
+                hunger -= 5;
                 if (patience <= 0) {
                     System.out.println(nameInput + " is fed up with you and will now hunt you down.");
 //                  really scary code ascii fnaf here
