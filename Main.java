@@ -101,12 +101,12 @@ public class Main {
                 patience--;
                 hunger -= 5;
                 if (patience <= 0) {
-                    System.out.println(nameInput + " is fed up with you and will now hunt you down.");
-//                  really scary code ascii fnaf here
+                    System.out.println(nameInput + " is fed up with you and will now leave you.");
+//                  
                 }
                 if (hunger <= 0) {
-                    System.out.println(nameInput + " is fed up with you and will now hunt you down.");
-//                  really scary code ascii fnaf here                
+                    System.out.println(nameInput + " has starved to death.");
+//                              
                 }
                 if (health <= 0) {
                     System.out.println(nameInput + " has died due to neglect.");
@@ -120,5 +120,185 @@ public class Main {
                     System.out.println("You ran out of money! Please get more money if you want to feed " + nameInput + ".");
             }
         }
+    }
+}
+// was gonna create a FNAF-styled minigame once patience or hunger reaches zero, but i procrastinated on it and didnt decide to do it
+// maybe later but im running on a time crunch with the project due in like a few hours from now
+
+class Food {
+    public int feed(int hunger, int amount) {
+        Main.stockpileFood -= amount;
+        hunger += (amount * 10);
+        if (hunger > 100) {
+            hunger = 100;
+        }
+        return hunger;
+    }
+}
+
+class Play {
+    public int playing(int energy) {
+        int hurtModifier = (int)(Math.random() * (20 - 1 + 1) + 1);
+        if (hurtModifier == 1) {
+            Main.health -= 10;
+            System.out.println("You tripped and got hurt! And so did your pet!");
+        }
+        energy += 10;
+        if (energy > 100) {
+            energy = 100;
+        }
+        return energy;
+    }
+}
+
+class Sleep {
+    public int sleeping(int energy) {
+        energy += 20;
+        if (energy > 100) {
+            energy = 100;
+        }
+        return energy;
+    }
+}
+
+class Robbery {
+    public void commitRobbery(String nameInput) {
+        Main.energy -= 10;
+        int risk = (int)(Math.random() * (20 - 1 + 1) + 1);
+        if (risk == 1) {
+            Main.money -= 25;
+            System.out.println("The feds got you! Time to pay fines! (Fine is $25 dollars)");
+            return;
+        }
+        if (risk <= 5 && risk >= 2) {
+            Main.money += 10;
+            System.out.println("You stole a random stranger's wallet! They had 10 bucks.");
+            return;
+        }
+        if (risk <= 14 && risk >= 6) {
+            Main.money += 25;
+            System.out.println(nameInput + " threatened a cashier! The mininum wage employee gave you 25 bucks!");
+            return;
+        }
+        if (risk <= 19 && risk >= 15) {
+            Main.money += 40;
+            System.out.println(nameInput + " broke into a random stranger's house and stole 40 bucks in goods!");
+            return;
+        }
+        if (risk == 20) {
+            Main.money += 500;
+            System.out.println(nameInput + " robbed a bank and stole 500 bucks!");
+            return;
+        }
+    }
+}
+
+class Shop {
+    private int money;
+
+    Shop(int money) {
+        this.money = money;
+    }
+
+    public int visitShop(Scanner inputScanner) {
+        boolean shopping = true;
+        while (shopping) {
+        System.out.println("Hello! What would you want to buy?");
+        System.out.println("1. Buy food (5 bucks each)");
+        System.out.println("2. Buy a flashlight (10 dollars)");
+        System.out.println("3. Buy copies of your house keys (50 dollars)");
+        System.out.println("4. Buy a gun (250 dollars)");
+        System.out.println("5. Buy candles (50 dollars)");
+        System.out.println("6. Buy a lighter (30 dollars)");
+        System.out.println("7. Buy chalk (5 dollars)");
+        System.out.println("8. Exit shop");
+        int choice = inputScanner.nextInt();
+        if (choice == 1) {
+            System.out.println("How many units of food do you want to buy?");
+            int amount = inputScanner.nextInt();
+            int cost = amount * 5;
+            if (money >= cost) {
+                Main.stockpileFood += amount;
+                money -= cost;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        else if (choice == 2) {
+            if (money >= 10) {
+                Main.flashlight = true;
+                money -= 10;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        else if (choice == 3) {
+            if (money >= 50) {
+                Main.keys = true;
+                money -= 50;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        else if (choice == 4) {
+            if (money >= 250) {
+                Main.gun = true;
+                money -= 250;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        if (choice == 5) {
+            if (money >= 50) {
+                Main.candles = true;
+                money -= 50;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        else if (choice == 6) {
+            if (money >= 30) {
+                Main.lighter = true;
+                money -= 30;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        else if (choice == 7) {
+            if (money >= 5) {
+                Main.chalk = true;
+                money -= 5 ;
+            } else {
+                System.out.println("You don't have enough money.");
+            }
+        }
+        else if (choice == 8) {
+            shopping = false;
+        }
+        else if (choice > 8) {
+            System.out.println("Invalid choice. Please select a valid option.");
+        }
+        else if (choice < 1) {
+            System.out.println("Invalid choice. Please select a valid option.");
+        }
+        }
+        return this.money;
+    }
+}
+
+class Alone {
+    public int abandon() {
+        System.out.println("You left your Tomagotchi alone, for one hour.");
+        Main.patience -= 10;
+        return Main.patience;
+    }
+}
+
+class Sacrifice {
+    public void performSacrifice(String nameInput) {
+        System.out.println("You have sacrificed " + nameInput + ".");
+        Main.health -= 100;
+        Main.money += 1000000;
+        System.out.println("A wooden man shows up to your door, baseball bat in hand, and hands you a $1,000,000 briefcase and leaves with " + nameInput + "'s corpse.");
     }
 }
