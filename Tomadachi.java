@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class Tomadachi
 {
-    static int health = 100;
+    public static int health = 100;
     public static int hunger = 100;
     public static int patience = 100;
     public static int money = 10;
@@ -115,6 +115,7 @@ public class Tomadachi
                 System.out.println("Money: " + money);
                 System.out.println("Energy: " + energy);
                 System.out.println("Food Stockpile: " + stockpileFood);
+                // soo like i kinda forgot the toString method but oh well! too late to change it now
             }
             else if (input == 9)
             {
